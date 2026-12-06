@@ -1,0 +1,61 @@
+menu "S3 Security Key (FIDO2) Configuration"
+
+    config FIDO_BUTTON_GPIO
+        int "User Presence (UP) Button GPIO"
+        default 0
+        range 0 48
+        help
+            GPIO connected to the physical button for User Presence confirmation.
+            Default is GPIO 0 (the onboard BOOT button on most ESP32-S3 boards).
+
+    config FIDO_BUTTON_ACTIVE_LOW
+        bool "Button is active-low (pressed = GND)"
+        default y
+        help
+            Enable if pressing the button pulls the GPIO to GND (standard for BOOT button).
+
+    config FIDO_RGB_LED_GPIO
+        int "Onboard WS2812 RGB LED GPIO (-1 to disable)"
+        default 48
+        range -1 48
+        help
+            GPIO connected to the onboard WS2812 addressable RGB LED.
+            ESP32-S3-DevKitC-1 usually uses GPIO 48 (some boards use GPIO 38).
+            Set to -1 to disable the RGB LED.
+
+    config FIDO_RGB_BRIGHTNESS
+        int "RGB LED Brightness (1-255)"
+        default 32
+        range 1 255
+        depends on FIDO_RGB_LED_GPIO >= 0
+        help
+            Brightness level for the WS2812 RGB LED (32 is comfortable indoors).
+
+    config FIDO_RGB_SUCCESS_MS
+        int "Green LED duration after verification (ms)"
+        default 1500
+        range 300 10000
+        depends on FIDO_RGB_LED_GPIO >= 0
+        help
+            How long the RGB LED stays solid green after verification succeeds before turning off.
+
+    config FIDO_UP_TIMEOUT_MS
+        int "User Presence button timeout (ms)"
+        default 30000
+        range 5000 60000
+        help
+            How long the security key waits for a button press before timing out.
+
+    config FIDO_ADMIN_WIFI_SSID
+        string "Default Admin Wi-Fi SSID"
+        default "S3-Fido2-Key"
+        help
+            Default Wi-Fi AP SSID when holding BOOT for 3 seconds.
+
+    config FIDO_ADMIN_WIFI_PASS
+        string "Default Admin Wi-Fi Password (min 8 chars)"
+        default "12345678"
+        help
+            Default Wi-Fi AP password (must be 8-63 characters for WPA2).
+
+endmenu

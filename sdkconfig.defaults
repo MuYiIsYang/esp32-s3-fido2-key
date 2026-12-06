@@ -1,0 +1,23 @@
+CONFIG_IDF_TARGET="esp32s3"
+
+# Use custom partition table with generous NVS space for resident keys
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# Console on UART0 so USB OTG (GPIO19/20) is dedicated to TinyUSB FIDO2 HID
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+
+# TinyUSB HID configuration
+CONFIG_TINYUSB_HID_COUNT=1
+CONFIG_TINYUSB_CDC_COUNT=0
+CONFIG_TINYUSB_MSC_ENABLED=n
+
+# Increase main task stack size for CBOR + ECDSA/ECDH operations
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# Flash size default 4MB (works on 4MB/8MB/16MB S3 boards)
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+
+# Ensure mobile browsers with large headers and captive portal connections work reliably
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=2048
+CONFIG_LWIP_MAX_SOCKETS=16
